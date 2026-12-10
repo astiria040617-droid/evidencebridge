@@ -19,7 +19,7 @@
 
 .side-bottom{margin-top:auto;padding-top:24px}.side-bottom>button{width:100%;text-align:left;background:transparent;color:#d0e2d7;border-color:#41665a;margin-bottom:16px;font-size:14px}.side-bottom>button.active{background:#e9f1eb;color:var(--ink)}.source-workspace{display:grid;grid-template-columns:235px minmax(0,1fr);gap:18px;align-items:start}.source-search{padding:12px}.source-search input{font-size:13px}.source-list{max-height:75vh;overflow:auto;padding:0 8px 8px}.source-item{display:block;width:100%;text-align:left;margin-bottom:7px;padding:13px;border-color:transparent}.source-item strong,.source-item .sub{display:block;overflow-wrap:anywhere}.source-item strong{font-size:14px;margin:8px 0 5px}.source-item .sub{font-size:12px}.source-item.selected{border-color:#96b69c;background:#edf4e8}.source-reader{gap:16px;grid-template-columns:minmax(0,1.3fr) minmax(260px,.85fr)}.reader-title{flex:1;min-width:150px;overflow-wrap:anywhere}.reader-title .sub{display:block;font-size:12px}.reader-title strong{font-size:15px}.source-reader .document{padding:24px}.source-reader .toolbar input{min-width:100px}.source-reader .toolbar select{width:100%}.source-reader .cards{max-height:74vh}.source-reader .ecard{padding:13px}.source-reader .empty{padding:30px 16px}.source-reader .empty h2{font-size:20px}.evidence-compare-trigger{width:100%;margin-bottom:10px;background:#edf3ea}.wide-dialog{width:min(1150px,96vw)}.evidence-comparison td{white-space:pre-wrap;overflow-wrap:anywhere;max-width:360px}.evidence-comparison th{min-width:150px}.evidence-comparison thead th:not(:first-child){min-width:240px}.claim-note{font-size:14px;border:1px solid var(--line);border-radius:8px;padding:13px;margin-top:12px}.claim-note p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}@media(min-width:1600px){.content{max-width:1900px}}@media(max-width:1320px){.source-reader{grid-template-columns:1fr}.source-reader .cards{max-height:52vh}}@media(max-width:950px){.source-workspace{grid-template-columns:190px minmax(0,1fr)}}@media(max-width:760px){.side-bottom{display:flex;align-items:center;padding:12px 0 0}.side-bottom>button{width:auto;margin:0;font-size:13px;padding:5px 10px}.source-workspace{grid-template-columns:1fr}.source-list{display:flex;gap:8px;max-height:200px}.source-item{flex:0 0 220px}.source-search{padding-top:0}.source-browser .panel-head{padding:12px}.source-reader .document{padding:20px}.source-reader .cards{max-height:none}}@media print{.side-bottom,.source-browser{display:none!important}.source-workspace{display:block}}
 
-.ai-paper{padding:18px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.ai-paper h3{font-size:18px;margin:10px 0}.ai-paper .actions{margin-top:12px}.ai-abstract{white-space:pre-wrap;font-size:14px;margin-top:10px}.ai-paper details{margin:12px 0}
+.ai-more:not(:empty){padding:16px 0 2px;display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap}.ai-paper{padding:18px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.ai-paper h3{font-size:18px;margin:10px 0}.ai-paper .actions{margin-top:12px}.ai-abstract{white-space:pre-wrap;font-size:14px;margin-top:10px}.ai-paper details{margin:12px 0}
 
 /* PDF canvas and selectable text layer, using the bundled PDF.js. */
 .pdf-scroll{overflow:auto;max-height:78vh;padding:16px;background:#e7eae7;min-height:300px}.pdf-sheet{position:relative;background:#fff;margin:auto;box-shadow:0 2px 12px #0002}.pdf-sheet canvas{display:block}.textLayer{position:absolute;inset:0;overflow:clip;line-height:1;text-align:initial;transform-origin:0 0;text-size-adjust:none;forced-color-adjust:none;--min-font-size:1;--text-scale-factor:calc(var(--total-scale-factor)*var(--min-font-size));--min-font-size-inv:calc(1/var(--min-font-size))}.textLayer :is(span,br){color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0 0}.textLayer>:not(.markedContent),.textLayer .markedContent span:not(.markedContent){z-index:1;--font-height:0;font-size:calc(var(--text-scale-factor)*var(--font-height));--scale-x:1;--rotate:0deg;transform:rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv))}.textLayer .markedContent{display:contents}.textLayer ::selection{background:rgba(35,105,180,.3)}.pdf-toolbar{padding:10px 16px}.page-text.reflow-text{font:17px/1.75 Georgia,'Noto Serif','Songti SC',serif;max-width:76ch;white-space:normal;margin:auto;letter-spacing:normal;word-spacing:normal;text-align:left}.reflow-text p{margin:0 0 1.1em}.page-text.raw-text{font:15px/1.6 monospace;white-space:pre-wrap}.reader-focus{grid-template-columns:1fr}.reader-focus .source-browser{display:none}.reader-focus .source-reader{display:block}.reader-focus .source-reader>section{margin-bottom:18px}.reader-focus .pdf-scroll{max-height:82vh}.reader-focus .document{max-width:1000px;margin:auto}.card-reference{margin:12px 0}.page-switch{flex-wrap:wrap}
@@ -563,7 +563,7 @@ const defaultAIEndpoint = 'https://comparable-stoat-d7ejcig6723ff6c-1542545168.a
 let aiDraft = null, aiPending = false;
 function safeResearchUrl(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 function openAIRecommendations(cid){const c=claim(cid);if(!c)return;if(c.text.length>6000){toast('请为推荐选取不超过 6000 字符的论点。','Use a claim of up to 6,000 characters for recommendations.');return}if(!aiDraft||aiDraft.claimId!==cid||aiDraft.claimText!==c.text)aiDraft={claimId:cid,claimText:c.text,purpose:'overview',query:'',yearFrom:'',yearTo:'',papers:[],explanation:'',warning:'',mode:'',retrievedAt:''};aiRecommendationsDialog()}
-function aiRecommendationsDialog(){if(!aiDraft)return;dialogFactory=aiRecommendationsDialog;const d=aiDraft;dialog(L('为当前论点寻找论文','Find papers for this claim'),`<div class="quote">${esc(d.claimText)}</div><label for="ai-purpose">${L('检索目的','Search purpose')}</label><select id="ai-purpose" onchange="aiDraft.purpose=this.value">${[['overview',L('了解研究现状','Understand the research')],['empirical',L('寻找实证研究','Find empirical research')],['boundaries',L('检查论点边界与不同发现','Explore boundaries and varied findings')]].map(([v,t])=>`<option value="${v}" ${d.purpose===v?'selected':''}>${t}</option>`).join('')}</select><label for="ai-query">${L('英文检索关键词（可自行修改）','English search keywords (editable)')}</label><input id="ai-query" value="${esc(d.query)}" maxlength="500" oninput="aiDraft.query=this.value" placeholder="AI writing student performance"><div class="field-grid"><div><label for="ai-year-from">${L('起始年份（可选）','From year (optional)')}</label><input id="ai-year-from" type="number" min="1800" max="${new Date().getFullYear()}" value="${esc(d.yearFrom)}" oninput="aiDraft.yearFrom=this.value"></div><div><label for="ai-year-to">${L('结束年份（可选）','To year (optional)')}</label><input id="ai-year-to" type="number" min="1800" max="${new Date().getFullYear()}" value="${esc(d.yearTo)}" oninput="aiDraft.yearTo=this.value"></div></div><p class="sub" id="ai-progress" role="status">${aiPending?L('正在处理，请稍候…','Working, please wait…'):esc(d.explanation)}</p><div id="ai-results">${aiResultsMarkup()}</div>`,`<button ${aiPending?'disabled':''} onclick="generateAIQuery()">${L('AI 生成检索词','Generate keywords with AI')}</button><button class="primary" ${aiPending?'disabled':''} onclick="searchAIPapers()">${L('检索并推荐','Search & recommend')}</button><button onclick="closeDialog()">${L('关闭','Close')}</button>`);$('dialog').classList.add('wide-dialog')}
+function aiRecommendationsDialog(){if(!aiDraft)return;dialogFactory=aiRecommendationsDialog;const d=aiDraft;dialog(L('为当前论点寻找论文','Find papers for this claim'),`<div class="quote">${esc(d.claimText)}</div><label for="ai-purpose">${L('检索目的','Search purpose')}</label><select id="ai-purpose" onchange="aiDraft.purpose=this.value;refreshMore()">${[['overview',L('了解研究现状','Understand the research')],['empirical',L('寻找实证研究','Find empirical research')],['boundaries',L('检查论点边界与不同发现','Explore boundaries and varied findings')]].map(([v,t])=>`<option value="${v}" ${d.purpose===v?'selected':''}>${t}</option>`).join('')}</select><label for="ai-query">${L('英文检索关键词（可自行修改）','English search keywords (editable)')}</label><input id="ai-query" value="${esc(d.query)}" maxlength="500" oninput="aiDraft.query=this.value;refreshMore()" placeholder="AI writing student performance"><div class="field-grid"><div><label for="ai-year-from">${L('起始年份（可选）','From year (optional)')}</label><input id="ai-year-from" type="number" min="1800" max="${new Date().getFullYear()}" value="${esc(d.yearFrom)}" oninput="aiDraft.yearFrom=this.value;refreshMore()"></div><div><label for="ai-year-to">${L('结束年份（可选）','To year (optional)')}</label><input id="ai-year-to" type="number" min="1800" max="${new Date().getFullYear()}" value="${esc(d.yearTo)}" oninput="aiDraft.yearTo=this.value;refreshMore()"></div></div><p class="sub" id="ai-progress" role="status">${aiPending?L('正在处理，请稍候…','Working, please wait…'):esc(d.explanation)}</p><div id="ai-results">${aiResultsMarkup()}</div><div id="ai-more" class="ai-more" aria-live="polite">${moreMarkup()}</div>`,`<button ${aiPending?'disabled':''} onclick="generateAIQuery()">${L('AI 生成检索词','Generate keywords with AI')}</button><button class="primary" ${aiPending?'disabled':''} onclick="searchAIPapers()">${L('检索并推荐','Search & recommend')}</button><button onclick="closeDialog()">${L('关闭','Close')}</button>`);$('dialog').classList.add('wide-dialog')}
 function aiRequestPayload(){return {claim:aiDraft.claimText,purpose:aiDraft.purpose,language:lang,query:aiDraft.query.trim(),yearFrom:aiDraft.yearFrom,yearTo:aiDraft.yearTo}}
 async function callRecommendationAPI(route, payload) {
   const url = new URL(defaultAIEndpoint);
@@ -577,21 +577,92 @@ async function callRecommendationAPI(route, payload) {
   if (!response.ok) throw Error(L('服务暂时不可用，请稍后重试。','Service unavailable. Please try again later.'));
   return response.json();
 }
-async function runAIAction(action){if(aiPending)return;const draft=aiDraft;try{const payload=aiRequestPayload();
-  aiPending=true;
-  aiRecommendationsDialog();
-  if (action==='search' && !payload.query) {
-    const plan=await callRecommendationAPI('/plan',payload);
-    if (draft!==aiDraft) return;
-    draft.query=payload.query=String(plan.query||'').trim().slice(0,500);
-    if (!draft.query) throw Error('Empty query');
+function searchKey(payload) {
+  return JSON.stringify([payload.claim,payload.query,payload.purpose,payload.yearFrom,payload.yearTo]);
+}
+function moreMarkup() {
+  const d=aiDraft;
+  if (!d?.searchKey) return '';
+  if (searchKey(aiRequestPayload())!==d.searchKey) return L('条件已更改，请重新检索。','Filters changed. Run a new search.');
+  if (!d.next) return d.papers.length ? L('已显示全部推荐','End of recommendations') : '';
+  const label=d.loadingMore ? L('正在查找更多论文…','Finding more papers…') : L('更多推荐','More recommendations');
+  return `<span class="sub">${esc(d.moreMessage || L('已显示 '+d.papers.length+' 篇',d.papers.length+' papers shown'))}</span>
+    <button class="primary" onclick="runAIAction('more')" ${aiPending?'disabled':''}>${label}</button>`;
+}
+function refreshMore() {
+  if ($('ai-more')) $('ai-more').innerHTML=moreMarkup();
+}
+function uniquePapers(existing, data) {
+  const ids=new Set(existing.map(p=>p.openalexId));
+  const dois=new Set(existing.map(p=>normalizedDOI(p.doi)).filter(Boolean));
+  const added=[];
+  for (const p of Array.isArray(data.papers) ? data.papers.slice(0,5) : []) {
+    if (!validMetadataPaper(p)) continue;
+    const doi=normalizedDOI(p.doi);
+    if (ids.has(p.openalexId) || (doi && dois.has(doi))) continue;
+    ids.add(p.openalexId);
+    if (doi) dois.add(doi);
+    added.push({...p,mode:data.mode});
   }
-  const data=await callRecommendationAPI(action==='plan'?'/plan':'/recommend',payload);if(aiDraft!==draft)return;if(action==='plan'){draft.query=String(data.query||'').slice(0,500);draft.explanation=String(data.explanation||'').slice(0,2000)}else{draft.papers=(Array.isArray(data.papers)?data.papers:[]).slice(0,5).filter(p=>p&&typeof p.title==='string'&&typeof p.author==='string'&&typeof p.year==='string'&&safeResearchUrl(p.url)&&/^https:\/\/openalex\.org\/W\d+$/.test(p.openalexId||''));draft.mode=data.mode==='ai'?'ai':'search';draft.warning=String(data.warning||'');draft.retrievedAt=String(data.retrievedAt||'');draft.explanation=draft.papers.length?L('检索完成。请阅读后再判断是否适合作为证据。','Search complete. Read the source before treating it as evidence.'):L('没有找到匹配论文。请缩短关键词或放宽年份。','No matching papers. Try fewer keywords or a wider year range.')}
-  } catch (e) {
-    draft.explanation=L('本次检索未完成，请稍后重试。','Search could not finish. Please try again.');
+  return added;
+}
+async function runAIAction(action) {
+  if (aiPending || !aiDraft) return;
+  const draft=aiDraft;
+  const payload=aiRequestPayload();
+  const more=action==='more';
+  if (more && (!draft.next || draft.searchKey!==searchKey(payload))) return;
+  const firstNew=more ? draft.papers.length : 0;
+  aiPending=true;
+  draft.moreMessage='';
+  draft.loadingMore=more;
+  if (more) refreshMore();
+  else aiRecommendationsDialog();
+  try {
+    if (action==='plan' || !payload.query) {
+      const plan=await callRecommendationAPI('/plan',payload);
+      if (draft!==aiDraft) return;
+      draft.query=payload.query=String(plan.query||'').trim().slice(0,500);
+      if (!draft.query) throw Error('Empty query');
+      if (action==='plan') {
+        draft.explanation=String(plan.explanation||'').slice(0,2000);
+        return;
+      }
+    }
+    let cursor=more ? draft.next : {page:1,excluded:[]};
+    const existing=more ? draft.papers : [];
+    let data, added;
+    for (let attempt=0;attempt<3;attempt++) {
+      data=await callRecommendationAPI('/recommend',{...payload,...cursor});
+      if (draft!==aiDraft) return;
+      added=uniquePapers(existing,data);
+      cursor=data.next;
+      if (added.length || !cursor) break;
+    }
+    draft.searchKey=searchKey(payload);
+    draft.next=cursor;
+    draft.papers=existing.concat(added);
+    draft.warning=String(data.warning||'');
+    draft.retrievedAt=String(data.retrievedAt||'');
+    draft.explanation=draft.papers.length ? L('检索完成。','Search complete.') : L('未找到匹配论文。','No matching papers.');
+    if (!added.length && cursor) draft.moreMessage=L('本批无新论文，可继续查找。','No new papers in this batch. Try again.');
+  } catch {
+    const message=L('检索未完成，请重试。','Search failed. Please retry.');
+    if (more) draft.moreMessage=message;
+    else draft.explanation=message;
   } finally {
     aiPending=false;
-    if ($('dialog').open && dialogFactory===aiRecommendationsDialog) aiRecommendationsDialog();
+    draft.loadingMore=false;
+    if ($('dialog').open && dialogFactory===aiRecommendationsDialog) {
+      if (more && aiDraft===draft) {
+        const results=$('ai-results');
+        if (draft.papers.length>firstNew) {
+          results.insertAdjacentHTML('beforeend',aiResultsMarkup(firstNew));
+          results.querySelectorAll('.ai-paper')[firstNew]?.scrollIntoView({block:'start'});
+        }
+        refreshMore();
+      } else aiRecommendationsDialog();
+    }
   }
 }
 function generateAIQuery(){return runAIAction('plan')}
@@ -600,6 +671,50 @@ function searchAIPapers(){return runAIAction('search')}
 let readingListFilter='unread';
 let fulltextContext=null;
 function fulltextProgress(message){dialogFactory=null;dialog(L('正在导入全文','Importing full text'),`<p role="status">${esc(message)}</p><p class="sub">${L('PDF 保存在当前浏览器，不会发送给豆包。请等待下载和解析完成。','The PDF stays in this browser and is not sent to Doubao. Please wait for download and extraction.')}</p>`,'')}
+function fulltextError(code) {
+  const messages={
+    NO_OA_PDF:L('未找到开放的 PDF 地址。','No open PDF link is available.'),
+    PDF_TOO_LARGE:L('文件超过 20 MB。','The file exceeds 20 MB.'),
+    PDF_TIMEOUT:L('全文来源响应超时，请重试。','The PDF source timed out. Please retry.'),
+    PDF_RESTRICTED:L('来源限制自动下载，请打开论文来源。','The source restricts automated downloads. Open the paper source.'),
+    NOT_PDF:L('来源返回了网页或无效文件。','The source returned a web page or an invalid file.'),
+    WORK_UNAVAILABLE:L('论文记录不匹配或已撤稿。','Paper record unavailable or retracted.')
+  };
+  return messages[code] || L('暂时无法下载全文，请重试。','Full text unavailable. Please retry.');
+}
+async function assemblePDF(p, first) {
+  const total=first.total ?? 1;
+  if (!Number.isInteger(total) || total<1 || total>7) throw Error(fulltextError('NOT_PDF'));
+  const chunks=[];
+  let size=0;
+  for (let part=0;part<total;part++) {
+    let response=first;
+    if (part) {
+      fulltextProgress(L('正在导入全文 ','Importing PDF ')+(part+1)+' / '+total);
+      const payload={openalexId:p.openalexId,part,digest:first.digest};
+      try { response=await callRecommendationAPI('/fulltext',payload); }
+      catch { response=await callRecommendationAPI('/fulltext',payload); }
+    }
+    if (response.status!=='fulltext') throw Error(fulltextError(response.code));
+    if (response.openalexId!==p.openalexId || (response.part??0)!==part ||
+        response.digest!==first.digest || (response.total??1)!==total ||
+        typeof response.pdfBase64!=='string' || response.pdfBase64.length>5700000) throw Error(fulltextError('NOT_PDF'));
+    const binary=atob(response.pdfBase64);
+    if (!part && !binary.startsWith('%PDF-')) throw Error(fulltextError('NOT_PDF'));
+    size+=binary.length;
+    if (size>20*1024*1024) throw Error(fulltextError('PDF_TOO_LARGE'));
+    const bytes=new Uint8Array(binary.length);
+    for (let i=0;i<bytes.length;i++) bytes[i]=binary.charCodeAt(i);
+    chunks.push(bytes);
+  }
+  const file=new File(chunks,p.openalexId.split('/').pop()+'.pdf',{type:'application/pdf'});
+  if (first.digest && crypto.subtle) {
+    const hash=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+    const hex=Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('');
+    if (hex!==first.digest) throw Error(fulltextError('NOT_PDF'));
+  }
+  return file;
+}
 async function importRecommendation(raw){
  if(busy)return;let p,result,paper;
  try{p=safeRecommendationRecord(raw);const existing=matchingLibraryPaper(p);if(existing?.kind==='pdf'){openImportedPaper(existing.id);return}
@@ -607,15 +722,12 @@ async function importRecommendation(raw){
   
   busy=true;fulltextProgress(L('正在寻找并下载开放全文 PDF…','Finding and downloading an open-access PDF…'));
   result=await callRecommendationAPI('/fulltext',{openalexId:p.openalexId});
-  if(result.status!=='fulltext')throw Error(lang==='en'?'No downloadable OA PDF, or download failed. Open the source and upload the PDF (up to 20 MB).':result.message||'没有可自动下载的开放全文 PDF。');
-  if(result.openalexId!==p.openalexId||typeof result.pdfBase64!=='string'||result.pdfBase64.length>5700000||result.pdfBase64.length%4!==0||!/^[A-Za-z0-9+/]*={0,2}$/.test(result.pdfBase64))throw Error(L('全文响应格式无效。','Invalid full-text response.'));
-  const binary=atob(result.pdfBase64);if(!binary.startsWith('%PDF-')||binary.length>4*1024*1024)throw Error(L('返回文件不是有效 PDF 或超出自动导入上限。','The file is not a valid PDF or exceeds the automatic import limit.'));
-  const file=new File([Uint8Array.from(binary,c=>c.charCodeAt(0))],p.openalexId.split('/').pop()+'.pdf',{type:'application/pdf'});
+  const file=await assemblePDF(p,result);
   paper=await parseSource(file,(n,total)=>fulltextProgress(L('正在提取 PDF 文字：','Extracting PDF text: ')+n+'/'+total));
  }catch(e){busy=false;if(p){fulltextContext={record:p,message:e.message,locations:Array.isArray(result?.locations)?result.locations:[]};fulltextFallbackDialog()}else showError(e);return}
  busy=false;await storeFulltextPaper(p,paper,{pdfUrl:safeResearchUrl(result.pdfUrl),version:String(result.version||'').slice(0,100),license:String(result.license||'').slice(0,100)});
 }
-function fulltextFallbackDialog(){if(!fulltextContext)return;dialogFactory=fulltextFallbackDialog;const {record:p,message,locations}=fulltextContext;dialog(L('获取论文全文','Get the full paper'),`<h3>${esc(p.title)}</h3><p class="note">${esc(message)}</p><p>${L('你可以从论文来源或学校图书馆下载 PDF，再上传到这里。系统不会用摘要冒充全文，也不会绕过登录或付费访问。','Download the PDF from the paper source or your university library, then upload it here. Abstracts are not treated as full text, and access controls are not bypassed.')}</p><div class="actions"><a target="_blank" rel="noopener noreferrer" href="${esc(p.url)}">${L('打开论文来源','Open paper source')}</a>${locations.filter(l=>safeResearchUrl(l.url)).map(l=>`<a target="_blank" rel="noopener noreferrer" href="${esc(safeResearchUrl(l.url))}">${L('打开全文链接','Open PDF link')}</a>`).join('')}</div><p class="sub">${L('自动导入上限为 4 MB；手动上传支持 20 MB、500 页。扫描件需要手动摘录，本版不含 OCR。','Automatic download: up to 4 MB. Manual upload: up to 20 MB and 500 pages. Scans need manual capture; OCR is not included.')}</p>`,`<button onclick="closeDialog()">${L('取消','Cancel')}</button><button onclick="saveOnlyAbstract()">${L('仅保存信息与摘要','Save metadata & abstract only')}</button><button class="primary" onclick="chooseFulltextPDF()">${L('上传全文 PDF','Upload full-text PDF')}</button>`)}
+function fulltextFallbackDialog(){if(!fulltextContext)return;dialogFactory=fulltextFallbackDialog;const {record:p,message,locations}=fulltextContext;dialog(L('获取论文全文','Get the full paper'),`<h3>${esc(p.title)}</h3><p class="note">${esc(message)}</p><p>${L('你可以从论文来源或学校图书馆下载 PDF，再上传到这里。系统不会用摘要冒充全文，也不会绕过登录或付费访问。','Download the PDF from the paper source or your university library, then upload it here. Abstracts are not treated as full text, and access controls are not bypassed.')}</p><div class="actions"><a target="_blank" rel="noopener noreferrer" href="${esc(p.url)}">${L('打开论文来源','Open paper source')}</a>${locations.filter(l=>safeResearchUrl(l.url)).map(l=>`<a target="_blank" rel="noopener noreferrer" href="${esc(safeResearchUrl(l.url))}">${L('打开全文链接','Open PDF link')}</a>`).join('')}</div><p class="sub">${L('支持 20 MB 以内、最多 500 页的 PDF。扫描件需要手动摘录，本版不含 OCR。','PDF limit: 20 MB and 500 pages. Scans need manual capture; OCR is not included.')}</p>`,`<button onclick="closeDialog()">${L('取消','Cancel')}</button><button onclick="importRecommendation(fulltextContext.record)">${L('重试导入','Retry import')}</button><button onclick="saveOnlyAbstract()">${L('仅保存信息与摘要','Save metadata & abstract only')}</button><button class="primary" onclick="chooseFulltextPDF()">${L('上传全文 PDF','Upload full-text PDF')}</button>`)}
 async function saveOnlyAbstract(){if(fulltextContext)await importMetadataRecommendation(fulltextContext.record)}
 function chooseFulltextPDF(){if(busy||!fulltextContext)return;const record=fulltextContext.record,input=document.createElement('input');input.type='file';input.accept='.pdf,application/pdf';input.onchange=async()=>{const file=input.files?.[0];if(!file||busy)return;let paper;try{if(!/\.pdf$/i.test(file.name))throw Error(L('请选择 PDF 文件。','Choose a PDF file.'));busy=true;fulltextProgress(L('正在读取你上传的 PDF…','Reading the uploaded PDF…'));paper=await parseSource(file,(n,total)=>fulltextProgress(L('正在提取 PDF 文字：','Extracting PDF text: ')+n+'/'+total))}catch(e){busy=false;fulltextContext={record,message:e.message,locations:[]};fulltextFallbackDialog();return}busy=false;await storeFulltextPaper(record,paper,{})};input.click()}
 function fulltextForSource(pid){const p=source(pid);if(!p?.importInfo)return;importRecommendation({openalexId:p.importInfo.openalexId,title:p.title,author:p.author,year:p.year,doi:p.doi,url:p.url||p.importInfo.openalexId,abstract:p.importInfo.content==='abstract'?p.pages.join('\n'):''})}
@@ -632,7 +744,7 @@ async function storeFulltextPaper(record,paper,provenance){
 function normalizedDOI(value){return String(value||'').trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,'').replace(/^doi:\s*/i,'').toLowerCase()}
 function matchingLibraryPaper(p){return [...state.papers].sort((a,b)=>(b.kind==='pdf')-(a.kind==='pdf')).find(x=>p.openalexId&&x.importInfo?.openalexId===p.openalexId||normalizedDOI(p.doi)&&normalizedDOI(x.doi)===normalizedDOI(p.doi)||safeResearchUrl(p.url)&&safeResearchUrl(x.url)===safeResearchUrl(p.url))}
 function readingRecord(p){return (state.readingList||[]).find(x=>x.openalexId===p.openalexId||normalizedDOI(p.doi)&&normalizedDOI(x.doi)===normalizedDOI(p.doi))}
-function aiResultsMarkup(){const d=aiDraft;if(!d)return '';return `${d.warning?`<div class="note">${esc(d.warning)}</div>`:''}<p class="sub">${L('一键导入优先获取开放全文 PDF。没有可下载全文时可上传 PDF；仅保存摘要需要单独选择。下载全文不会发送给 AI。','One-click import retrieves open-access PDFs. Upload a PDF if unavailable; saving only an abstract is a separate option. Downloaded full text is not sent to AI.')}</p>${d.papers.map((p,i)=>{const imported=matchingLibraryPaper(p),saved=readingRecord(p);return `<article class="ai-paper"><span class="badge">${saved?.status==='read'?L('已阅读','Read'):d.mode==='ai'?L('AI 推荐 · 待阅读','AI recommendation · unread'):L('数据库检索结果','Database search result')}</span><h3>${esc(p.title)}</h3><p class="sub">${esc([p.author,p.year,p.venue].filter(Boolean).join(' · '))}</p><p class="sub">${L('来源：OpenAlex；判断依据：','Source: OpenAlex; basis: ')}${p.abstract?L('标题与摘要','title and abstract'):L('仅标题，信息有限','title only, limited information')}</p>${p.reason?`<p><strong>${L('推荐理由：','Why relevant: ')}</strong>${esc(p.reason)}</p>`:''}${p.caveat?`<p class="sub"><strong>${L('仍需核对：','Check before using: ')}</strong>${esc(p.caveat)}</p>`:''}<details><summary>${L('查看摘要','View abstract')}</summary><p class="ai-abstract">${esc(p.abstract||L('数据库未提供摘要。','No abstract available.'))}</p></details><div class="actions"><a href="${esc(safeResearchUrl(p.url))}" target="_blank" rel="noopener noreferrer">${L('打开论文来源','Open paper source')}</a><button class="small" ${saved?'disabled':''} onclick="bookmarkAIPaper(${i})">${saved?L('已收藏','Saved'):L('收藏到待阅读','Save to reading list')}</button>${imported?`<button class="small" onclick="openImportedPaper('${imported.id}')">${L('已导入 · 查看文献','Imported · View source')}</button>${imported.kind!=='pdf'?`<button class="small primary" onclick="importAIPaper(${i})">${L('获取全文 PDF','Get full-text PDF')}</button>`:''}`:`<button class="small primary" ${busy?'disabled':''} onclick="importAIPaper(${i})">${L('一键导入全文','Import full text')}</button>`}</div></article>`}).join('')}`}
+function aiResultsMarkup(start=0){const d=aiDraft;if(!d)return '';return `${d.warning?`<div class="note">${esc(d.warning)}</div>`:''}${start?'':`<p class="sub">${L('一键导入优先获取开放全文 PDF。没有可下载全文时可上传 PDF；仅保存摘要需要单独选择。下载全文不会发送给 AI。','One-click import retrieves open-access PDFs. Upload a PDF if unavailable; saving only an abstract is a separate option. Downloaded full text is not sent to AI.')}</p>`}${d.papers.slice(start).map((p,index)=>{const i=start+index;const imported=matchingLibraryPaper(p),saved=readingRecord(p);return `<article class="ai-paper"><span class="badge">${saved?.status==='read'?L('已阅读','Read'):p.mode==='ai'?L('AI 推荐 · 待阅读','AI recommendation · unread'):L('数据库检索结果','Database search result')}</span><h3>${esc(p.title)}</h3><p class="sub">${esc([p.author,p.year,p.venue].filter(Boolean).join(' · '))}</p><p class="sub">${L('来源：OpenAlex；判断依据：','Source: OpenAlex; basis: ')}${p.abstract?L('标题与摘要','title and abstract'):L('仅标题，信息有限','title only, limited information')}</p>${p.reason?`<p><strong>${L('推荐理由：','Why relevant: ')}</strong>${esc(p.reason)}</p>`:''}${p.caveat?`<p class="sub"><strong>${L('仍需核对：','Check before using: ')}</strong>${esc(p.caveat)}</p>`:''}<details><summary>${L('查看摘要','View abstract')}</summary><p class="ai-abstract">${esc(p.abstract||L('数据库未提供摘要。','No abstract available.'))}</p></details><div class="actions"><a href="${esc(safeResearchUrl(p.url))}" target="_blank" rel="noopener noreferrer">${L('打开论文来源','Open paper source')}</a><button class="small" ${saved?'disabled':''} onclick="bookmarkAIPaper(${i})">${saved?L('已收藏','Saved'):L('收藏到待阅读','Save to reading list')}</button>${imported?`<button class="small" onclick="openImportedPaper('${imported.id}')">${L('已导入 · 查看文献','Imported · View source')}</button>${imported.kind!=='pdf'?`<button class="small primary" onclick="importAIPaper(${i})">${L('获取全文 PDF','Get full-text PDF')}</button>`:''}`:`<button class="small primary" ${busy?'disabled':''} onclick="importAIPaper(${i})">${L('一键导入全文','Import full text')}</button>`}</div></article>`}).join('')}`}
 function safeRecommendationRecord(p){if(!p||typeof p.title!=='string'||!p.title.trim()||!/^https:\/\/openalex\.org\/W\d+$/.test(p.openalexId||'')||!safeResearchUrl(p.url))throw Error(L('论文记录无效，无法保存。','Invalid paper record.'));return {openalexId:p.openalexId,title:p.title.slice(0,500),author:String(p.author||'').slice(0,1000),year:String(p.year||'').slice(0,30),doi:String(p.doi||'').slice(0,1000),url:safeResearchUrl(p.url).slice(0,3000),abstract:String(p.abstract||'').slice(0,10000),reason:String(p.reason||'').slice(0,2000),caveat:String(p.caveat||'').slice(0,2000)}}
 async function readingMutation(change,message){if(busy)return false;const previous=structuredClone(state),factory=dialogFactory;busy=true;try{change();await saveNow()}catch(e){state=previous;if($('dialog').open)showError(e);else toast(e.message);return false}finally{busy=false}render();if($('dialog').open&&dialogFactory===factory)factory?.();toast(message[0],message[1]);return true}
 async function bookmarkAIPaper(index){const raw=aiDraft?.papers[index];if(!raw||busy)return;let p;try{p=safeRecommendationRecord(raw)}catch(e){showError(e);return}if(readingRecord(p)){toast('这篇论文已经收藏，可在阅读列表中查看。','This paper is already saved in your reading list.');return}if((state.readingList||[]).length>=1000){toast('阅读列表已达到 1000 篇上限。','The reading list is limited to 1,000 papers.');return}await readingMutation(()=>{if(!state.readingList)state.readingList=[];state.readingList.push({...p,id:id(),status:'unread',readAt:'',savedAt:now()})},['已加入待阅读列表。','Added to your reading list.'])}
